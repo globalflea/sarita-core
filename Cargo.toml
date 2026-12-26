@@ -1,0 +1,68 @@
+[package]
+name = "sarita-core"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+authors = ["globalflea <globalflea@users.noreply.github.com>"]
+description = "High-performance data structures, Write-Ahead Log (WAL), cluster replication, 2D vector geometry, and resilience engines in modern idiomatic Rust"
+license = "Apache-2.0"
+repository = "https://github.com/globalflea/sarita-core"
+keywords = ["wal", "replication", "data-structures", "geometry", "sarita"]
+categories = ["algorithms", "data-structures", "database-implementations"]
+readme = "README.md"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib", "staticlib"]
+
+[features]
+# `async`: the Tokio parts (WAL writer/reader/inspector and segmented logs, batch coordinator, playback controller,
+# persistence sinks, connection supervisor, resilient outbox, replication broadcaster). On by default; crates that
+# only need the synchronous parts (collections, algorithms, hashing, geometry, ...) turn default features off.
+default = ["async"]
+async = ["dep:tokio"]
+# `ffi`: the C-interface helpers shared by every Sarita domain (status codes, per-thread error slot, panic barrier,
+# typed opaque handles, owned strings and buffers) and core's own small C surface (the seeded generator). Off by
+# default. The functions use the C calling convention but are not `#[no_mangle]`: only the umbrella crate
+# `sarita-ffi` exports C symbols (see `src/ffi/mod.rs`).
+ffi = []
+
+[dependencies]
+thiserror = "2.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.43", features = ["full"], optional = true }
+parking_lot = "0.12"
+tracing = "0.1"
+
+[dev-dependencies]
+tempfile = "3.16"
+proptest = "1.6"
+rand_xoshiro = "0.8.1"
+
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = { level = "allow", priority = 0 }
+doc_markdown = { level = "allow", priority = 0 }
+cast_precision_loss = { level = "allow", priority = 0 }
+cast_possible_truncation = { level = "allow", priority = 0 }
+cast_sign_loss = { level = "allow", priority = 0 }
+similar_names = { level = "allow", priority = 0 }
+manual_midpoint = { level = "allow", priority = 0 }
+must_use_candidate = { level = "allow", priority = 0 }
+missing_panics_doc = { level = "allow", priority = 0 }
+missing_errors_doc = { level = "allow", priority = 0 }
+unused_async = { level = "allow", priority = 0 }
+format_push_string = { level = "allow", priority = 0 }
+float_cmp = { level = "allow", priority = 0 }
+unreadable_literal = { level = "allow", priority = 0 }
+cast_lossless = { level = "allow", priority = 0 }
+cast_possible_wrap = { level = "allow", priority = 0 }
+needless_pass_by_value = { level = "allow", priority = 0 }
+redundant_closure_for_method_calls = { level = "allow", priority = 0 }
+items_after_statements = { level = "allow", priority = 0 }
+many_single_char_names = { level = "allow", priority = 0 }

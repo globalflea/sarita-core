@@ -1,0 +1,23 @@
+Sarita Core
+Copyright 2026 the Sarita project authors
+
+The 31 easing curves in src/animation/easing.rs (the whole file):
+Derived from Robert Penner's easing equations (http://robertpenner.com/easing/),
+Copyright (c) 2001 Robert Penner, BSD-3-Clause (LICENSES/robert-penner.txt).
+Changed: rewritten from ActionScript in Rust, for a progress from 0 to 1; ElasticIn and ElasticOut have the period 0.4, not 0.3.
+
+The function contains_point in src/geometry/polygon2d.rs:
+Derived from PNPOLY by W. Randolph Franklin (http://www.ecse.rpi.edu/~wrf/Research/Short_Notes/pnpoly.html),
+Copyright (c) 1970-2003, Wm. Randolph Franklin, the notice in the named file (LICENSES/pnpoly.txt).
+Changed: contains_point was rewritten from C in Swift, and from Swift in Rust; a test of the bounding box comes first.
+
+The matching loop in src/algorithms/glob.rs, which follows that function in part:
+Derived from Redis 7.0, the function stringmatchlen in src/util.c (https://github.com/redis/redis/blob/7.0/src/util.c),
+Copyright (c) 2009-2012, Salvatore Sanfilippo, BSD-3-Clause (LICENSES/redis.txt).
+Changed: rewritten in Rust; `!` and unclosed brackets are handled in another way, and case is never ignored.
+
+Acknowledgements (courtesy mentions, not licence notices):
+- The conversion of dates in src/sheet/functions/date.rs is Howard Hinnant's, from "chrono-Compatible Low-Level Date
+Algorithms" (https://howardhinnant.github.io/date_algorithms.html), which he gave to the public domain.
+- The generators xoshiro256** and SplitMix64 in src/algorithms/xoshiro256.rs were published by David Blackman and Sebastiano
+Vigna (https://prng.di.unimi.it), who gave them to the public domain.
